@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Student Registration Form</title>
+  <style>
+    /* Page background */
+    body{
+      margin:0;
+      font-family: "Georgia", "Times New Roman", Times, serif;
+      background: #fff;
+      display:flex;
+      align-items:flex-start;
+      justify-content:center;
+      padding:30px;
+    }
+
+    /* Card */
+    .card{
+      background: #f39c12; /* orange */
+      width:520px;
+      border-radius:8px;
+      padding:28px 32px;
+      box-shadow: 0 2px 0 rgba(0,0,0,0.15);
+      border:6px solid rgba(255,255,255,0.95); /* thin white border like picture */
+      box-sizing: border-box;
+    }
+
+    /* Title and subtitle */
+    .card h1{
+      margin:0 0 8px 0;
+      font-size:30px;
+      font-weight:700;
+      text-align:center;
+      color:#111;
+    }
+    .card p.lead{
+      margin:0 0 20px 0;
+      color:#120a03;
+      font-size:15px;
+      text-align:left;
+      opacity:0.95;
+    }
+
+    /* form layout: two columns (label / control) */
+    form .row{
+      display:grid;
+      grid-template-columns: 130px 1fr;
+      align-items:center;
+      gap:10px 14px;
+      margin-bottom:16px;
+    }
+
+    label{
+      font-weight:700;
+      color:#120a03;
+      font-size:16px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="date"],
+    select{
+      height:28px;
+      padding:4px 8px;
+      border:1px solid rgba(0,0,0,0.25);
+      border-radius:3px;
+      font-size:14px;
+      box-sizing:border-box;
+      background:#fff;
+    }
+
+    /* Make the username/password fields slightly wider like the picture */
+    .wide input[type="text"],
+    .wide input[type="password"]{
+      width:100%;
+    }
+
+    /* radios stacked */
+    .radio-group{
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+      padding-left:2px;
+      font-weight:400;
+    }
+    .radio-group label{
+      font-weight:400;
+      display:flex;
+      align-items:center;
+      gap:8px;
+      font-size:14px;
+    }
+
+    /* Course select styling */
+    select{
+      padding:4px 6px;
+    }
+
+    /* Register button */
+    .actions{
+      margin-top:18px;
+      grid-column: 1 / -1; /* make button flow below form (full width grid) */
+    }
+    .btn{
+      display:inline-block;
+      padding:6px 12px;
+      border:1px solid rgba(0,0,0,0.25);
+      background:#eee;
+      border-radius:4px;
+      cursor:pointer;
+      font-size:14px;
+    }
+
+    /* small date placeholder look */
+    input[type="date"]{
+      width:170px;
+    }
+
+    /* make labels align like picture (left aligned) */
+    @media (max-width:540px){
+      .card{ width:100%; }
+      form .row{ grid-template-columns: 120px 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="card" role="region" aria-label="Student registration">
+    <h1>Student Registration Form</h1>
+    <p class="lead">Fill in this form to register</p>
+
+    <form action="#" method="post" novalidate>
+      <div class="row">
+        <label for="first">First Name</label>
+        <input id="first" name="first" type="text" placeholder="Enter your first name">
+      </div>
+
+      <div class="row">
+        <label for="last">Last Name</label>
+        <input id="last" name="last" type="text" placeholder="Enter your last name">
+      </div>
+
+      <div class="row">
+        <label for="email">E-mail</label>
+        <input id="email" name="email" type="email" placeholder="Enter your e-mail">
+      </div>
+
+      <div class="row">
+        <label for="dob">Date of Birth</label>
+        <!-- the image shows dd-mm-yyyy text; here we use type=date for native picker -->
+        <input id="dob" name="dob" type="date" placeholder="dd-mm-yyyy" aria-label="Date of birth">
+      </div>
+
+      <div class="row wide">
+        <label for="username">Set Username</label>
+        <input id="username" name="username" type="text" placeholder="Set Username">
+      </div>
+
+      <div class="row wide">
+        <label for="password">Set Password</label>
+        <input id="password" name="password" type="password" placeholder="Set password">
+      </div>
+
+      <div class="row">
+        <label>Gender</label>
+        <div class="radio-group" role="radiogroup" aria-label="Gender">
+          <label><input type="radio" name="gender" value="male"> Male</label>
+          <label><input type="radio" name="gender" value="female"> Female</label>
+          <label><input type="radio" name="gender" value="others"> Others</label>
+        </div>
+      </div>
+
+      <div class="row">
+        <label for="course">Course :</label>
+        <select id="course" name="course" aria-label="Course">
+          <option>Course</option>
+          <option>B.Sc</option>
+          <option>B.Com</option>
+          <option>B.Tech</option>
+          <option>MBA</option>
+        </select>
+      </div>
+
+      <div class="row actions">
+        <button type="submit" class="btn">Register</button>
+      </div>
+    </form>
+  </div>
+</body>
+</html>
